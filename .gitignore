@@ -1,0 +1,25 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+node_modules/
+dist/
+.env
+xcuserdata/
+DerivedData/
+__pycache__/
+.venv/
+
+# Personal schedule exports (test fixtures live elsewhere)
+/*.ics
+
+# Vercel's local project link, build output, and short-lived tokens
+.vercel/
+.env*
+!.env.example
+

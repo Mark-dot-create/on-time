@@ -1,0 +1,3280 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-muted: #f2efe8;
+  --ink: #1f2a3d;
+  --ink-soft: #5d6879;
+  --ink-faint: #8c94a1;
+  --line: #ebe6dc;
+  --line-strong: #d9d3c6;
+  --accent: #1f2a3d;
+  --accent-ink: #ffffff;
+  --today: #c4701a;
+  --now: #e0531f;
+  --danger: #b4402a;
+  /* Solid exam cards use the same deep red in both themes so white text stays readable. */
+  --exam-fill: #c2412d;
+
+  --cat-class: #3f6fb0;
+  --cat-homework: #4f8a3c;
+  --cat-work: #c47a1c;
+  --cat-exam: #c2412d;
+  --cat-meeting: #2b8a83;
+  --cat-personal: #7c5ca3;
+
+  /* Weather icons: the sun and lightning, rain, snow. */
+  --wx-sun: #dd9426;
+  --wx-rain: #3a82c4;
+  --wx-snow: #86b2da;
+
+  --radius: 12px;
+  --shadow: 0 1px 2px rgb(31 42 61 / 0.05), 0 6px 20px rgb(31 42 61 / 0.06);
+  --font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui,
+    "Helvetica Neue", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161b;
+    --surface: #1c1f26;
+    --surface-muted: #23272f;
+    --ink: #eceef2;
+    --ink-soft: #a9b0bc;
+    --ink-faint: #7d8592;
+    --line: #2a2f38;
+    --line-strong: #3a404b;
+    --accent: #eceef2;
+    --accent-ink: #14161b;
+    --today: #f0a04b;
+    --now: #ff7a45;
+    --danger: #f07a62;
+
+    --cat-class: #7ea7e2;
+    --cat-homework: #8cc57a;
+    --cat-work: #e3a452;
+    --cat-exam: #ec7a64;
+    --cat-meeting: #5cc0b6;
+    --cat-personal: #b597dc;
+
+    --wx-sun: #f4bd52;
+    --wx-rain: #6aaee8;
+    --wx-snow: #bdd9f2;
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.25);
+  }
+}
+
+/* ---------- Themes, picked in Account and settings ----------
+   Original (above) goes light or dark with the device. These four look the
+   same either way. Each keeps its background, cards, and lines close in tone,
+   and its text a soft dark rather than black, so the page feels calm while
+   start times stay easy to read. */
+:root[data-theme="sage"],
+:root[data-theme="mist"],
+:root[data-theme="clay"] {
+  color-scheme: light;
+  --today: #b5742c;
+  --now: #cc6a3c;
+  --danger: #ad4b37;
+
+  --cat-class: #3f6fb0;
+  --cat-homework: #4f8a3c;
+  --cat-work: #c47a1c;
+  --cat-exam: #c2412d;
+  --cat-meeting: #2b8a83;
+  --cat-personal: #7c5ca3;
+
+  --wx-sun: #dd9426;
+  --wx-rain: #3a82c4;
+  --wx-snow: #86b2da;
+
+  --shadow: 0 1px 2px rgb(40 46 44 / 0.05), 0 6px 20px rgb(40 46 44 / 0.06);
+}
+
+/* Sage: soft green-gray, like leaves in the shade. */
+:root[data-theme="sage"] {
+  --bg: #eef1ea;
+  --surface: #f8faf5;
+  --surface-muted: #e7ebe2;
+  --ink: #2f3b34;
+  --ink-soft: #5e6b63;
+  --ink-faint: #8a958d;
+  --line: #dfe4d8;
+  --line-strong: #cbd3c3;
+  --accent: #44604f;
+  --accent-ink: #f8faf5;
+}
+
+/* Mist: cool blue-gray, like an overcast morning. */
+:root[data-theme="mist"] {
+  --bg: #edf1f5;
+  --surface: #f8fafc;
+  --surface-muted: #e5eaf0;
+  --ink: #2c3746;
+  --ink-soft: #5c6879;
+  --ink-faint: #8995a4;
+  --line: #dce3eb;
+  --line-strong: #c8d1dc;
+  --accent: #42607f;
+  --accent-ink: #f8fafc;
+}
+
+/* Clay: warm rose-sand, like unglazed pottery. */
+:root[data-theme="clay"] {
+  --bg: #f4eee9;
+  --surface: #fbf8f5;
+  --surface-muted: #efe7e1;
+  --ink: #3a302e;
+  --ink-soft: #6b5f5b;
+  --ink-faint: #9a8c87;
+  --line: #e8dfd8;
+  --line-strong: #d8cbc2;
+  --accent: #7a5249;
+  --accent-ink: #fbf8f5;
+  --today: #b06a26;
+  --now: #c95c38;
+}
+
+/* Dusk: a soft slate dark, gentler than Original's dark. */
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --bg: #23272f;
+  --surface: #2a2f38;
+  --surface-muted: #313641;
+  --ink: #dde2e9;
+  --ink-soft: #a5adba;
+  --ink-faint: #7d8594;
+  --line: #373d48;
+  --line-strong: #464d5a;
+  --accent: #c8d2e2;
+  --accent-ink: #23272f;
+  --today: #e2a35e;
+  --now: #ee8a5e;
+  --danger: #e28b77;
+
+  --cat-class: #86a9dc;
+  --cat-homework: #94c283;
+  --cat-work: #dcaa63;
+  --cat-exam: #e48672;
+  --cat-meeting: #6bbdb3;
+  --cat-personal: #b49bd6;
+
+  --wx-sun: #eec064;
+  --wx-rain: #78afe0;
+  --wx-snow: #bcd6ee;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 20px rgb(0 0 0 / 0.2);
+}
+
+.cat-class {
+  --cat: var(--cat-class);
+}
+.cat-homework {
+  --cat: var(--cat-homework);
+}
+.cat-work {
+  --cat: var(--cat-work);
+}
+.cat-exam {
+  --cat: var(--cat-exam);
+}
+.cat-meeting {
+  --cat: var(--cat-meeting);
+}
+.cat-personal {
+  --cat: var(--cat-personal);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Styles like .button set display, which would otherwise un-hide hidden elements. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 24px 48px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    transform 0.05s;
+}
+.button:active {
+  transform: scale(0.98);
+}
+a.button {
+  text-decoration: none;
+}
+.button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.button.primary:hover {
+  opacity: 0.9;
+}
+.button.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.button.secondary:hover {
+  background: var(--surface-muted);
+}
+.button.danger {
+  background: transparent;
+  color: var(--danger);
+  padding: 0 8px;
+}
+.button.small {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 0.88rem;
+}
+.button.large {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 1rem;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.icon-button:hover {
+  background: var(--surface-muted);
+}
+.icon-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--cat-class);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand h1 {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.brand-mark,
+.menu-button {
+  flex: none;
+}
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--accent-ink), var(--accent-ink)) 12px 6px / 2px 8px
+      no-repeat,
+    linear-gradient(var(--accent-ink), var(--accent-ink)) 12px 12px / 6px 2px
+      no-repeat,
+    var(--accent);
+}
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+.week-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin-left: 6px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.week-picker:hover {
+  background: var(--surface-muted);
+}
+.week-picker svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.week-label {
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+body.is-empty .week-nav,
+body.is-empty .header-actions,
+body.is-empty .menu-button,
+body.is-empty .sidebar,
+body.is-empty .homework-button,
+body.is-empty .homework-column {
+  display: none;
+}
+
+/* The ☰ button opens the sidebar as a drawer until the screen is wide enough to keep it beside the week. */
+.menu-button {
+  position: relative;
+  margin-right: 2px;
+}
+/* A dot while something is hidden under Show, so hidden events aren't forgotten. */
+.menu-button.has-hidden::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background: var(--today);
+}
+
+.sidebar,
+.homework-column {
+  display: none;
+}
+
+/*
+ * Picks the theme. The list is the device's own (a wheel on iPhone), opened by
+ * an invisible select that covers the whole palette button.
+ */
+.theme-button {
+  position: relative;
+}
+.theme-picker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.theme-button:has(.theme-picker:focus-visible) {
+  outline: 2px solid var(--cat-class);
+  outline-offset: 2px;
+}
+
+/* Opens the homework list as a drawer, and hides and shows it once it fits on the right. */
+.homework-button {
+  position: relative;
+}
+.count-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+  background: var(--cat-homework);
+  color: var(--surface);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.count-badge.is-late {
+  background: var(--danger);
+}
+/* The word shows only where the button hides and shows the column (1400 px and up). */
+.homework-button-label {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  #app {
+    max-width: 1480px;
+  }
+  .app-header {
+    column-gap: 24px;
+  }
+  /* As wide as the sidebar, so the week's arrows line up with the calendar below. */
+  .brand {
+    flex: 0 0 232px;
+  }
+  /* The brand lines up with the sidebar, so the logo makes room for "Name's Calendar". */
+  .brand-mark {
+    display: none;
+  }
+  .app-body {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  /* ☰ hides the sidebar here, so the week gets the room. */
+  body.sidebar-collapsed .sidebar {
+    display: none;
+  }
+  body.sidebar-collapsed .brand {
+    flex-basis: auto;
+  }
+  body.sidebar-collapsed .app-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.is-empty .app-body {
+    display: block;
+  }
+  .sidebar {
+    display: block;
+    position: sticky;
+    top: 20px;
+  }
+}
+
+@media (min-width: 1400px) {
+  #app {
+    max-width: 1760px;
+  }
+  .app-body {
+    grid-template-columns: 232px minmax(0, 1fr) 272px;
+  }
+  body.sidebar-collapsed .app-body {
+    grid-template-columns: minmax(0, 1fr) 272px;
+  }
+  .homework-column {
+    display: block;
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+  /* The homework button hides the column here, so the week gets the room. */
+  body.homework-collapsed .homework-column {
+    display: none;
+  }
+  /*
+   * Here the button hides and shows the column, so it says "Homework" in
+   * words and looks pressed while the column is open.
+   */
+  .homework-button {
+    display: inline-flex;
+    gap: 6px;
+    width: auto;
+    padding: 0 12px 0 10px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .homework-button-label {
+    display: inline;
+  }
+  .homework-button[aria-expanded="true"] {
+    border-color: color-mix(
+      in srgb,
+      var(--cat-homework) 55%,
+      var(--line-strong)
+    );
+    background: color-mix(in srgb, var(--cat-homework) 14%, var(--surface));
+  }
+  body.homework-collapsed .app-body {
+    grid-template-columns: 232px minmax(0, 1fr);
+  }
+  body.sidebar-collapsed.homework-collapsed .app-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Empty state ---------- */
+
+.empty-state {
+  max-width: 540px;
+  margin: 8vh auto 0;
+  padding: 36px 32px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) 10px 20px / 36px 26px
+      no-repeat,
+    linear-gradient(var(--cat-class), var(--cat-class)) 14px 26px / 12px 8px
+      no-repeat,
+    linear-gradient(var(--cat-work), var(--cat-work)) 30px 36px / 12px 6px
+      no-repeat,
+    color-mix(in srgb, var(--cat-class) 22%, var(--surface));
+}
+.empty-state h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+}
+.empty-state p {
+  color: var(--ink-soft);
+  margin: 10px auto 0;
+  max-width: 42ch;
+}
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.empty-state .empty-footnote {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
+/* ---------- Setup steps: the welcome and the card above the week ---------- */
+
+.setup-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+.empty-state .setup-steps {
+  margin-top: 24px;
+}
+.setup-step {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.setup-marker {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.setup-step.is-done .setup-marker {
+  border-color: var(--cat-homework);
+  background: var(--cat-homework);
+  color: var(--surface);
+}
+.setup-marker svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.setup-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.setup-step.is-done .setup-title {
+  color: var(--ink-soft);
+}
+/* Also outranks ".empty-state p", which centers and spaces the welcome's own text. */
+.setup-step .setup-why {
+  margin: 2px 0 0;
+  max-width: none;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+.setup-step.is-done .setup-why {
+  display: none;
+}
+
+.setup-card {
+  margin: 0 0 16px;
+  padding: 14px 18px 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.setup-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+}
+.setup-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.setup-progress {
+  margin-right: auto;
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  /* The button drops under the text so the sentence keeps its width. */
+  .setup-step {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .setup-marker {
+    align-self: start;
+  }
+  .setup-step .button {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 6px;
+  }
+}
+
+.week-note {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+/* ---------- Week grid (iPad and computer) ---------- */
+
+.week-grid {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.grid-header,
+.grid-body {
+  display: grid;
+  grid-template-columns: 52px repeat(7, minmax(0, 1fr));
+}
+
+.grid-header {
+  border-bottom: 1px solid var(--line);
+}
+.day-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px 12px;
+  gap: 2px;
+}
+.day-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+.day-number {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.day-heading.is-today .day-name {
+  color: var(--today);
+}
+.day-heading.is-today .day-number {
+  background: var(--today);
+  color: #fff;
+}
+
+/* ---------- Weather on the day headings ---------- */
+
+.weather-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.weather-icon .wx-sun,
+.weather-icon .wx-bolt {
+  stroke: var(--wx-sun);
+}
+.weather-icon circle.wx-sun {
+  fill: color-mix(in srgb, var(--wx-sun) 30%, transparent);
+}
+/* Filled, so a cloud covers the sun behind it; the stroke stays thin when scaled down. */
+.weather-icon .wx-cloud {
+  stroke: var(--ink-soft);
+  fill: color-mix(in srgb, var(--ink-faint) 30%, var(--surface));
+  vector-effect: non-scaling-stroke;
+}
+.weather-icon .wx-fog {
+  stroke: var(--ink-faint);
+}
+.weather-icon .wx-rain {
+  stroke: var(--wx-rain);
+}
+.weather-icon .wx-snow {
+  fill: var(--wx-snow);
+}
+/* "☁ 13° −4°": the icon, the high, and the low in a lighter gray. */
+.day-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.day-weather .day-low {
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+.day-heading .day-weather {
+  margin-top: 4px;
+}
+.agenda-heading .day-weather {
+  margin-left: auto;
+  align-self: center;
+}
+.weather-credit {
+  margin: 10px 2px 0;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+.weather-credit .credit-link {
+  color: inherit;
+}
+
+.grid-body {
+  position: relative;
+}
+.time-gutter {
+  position: relative;
+}
+.hour-label {
+  position: absolute;
+  right: 8px;
+  transform: translateY(-50%);
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.day-column {
+  position: relative;
+  border-left: 1px solid var(--line);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--hour-height) - 1px),
+    var(--line) calc(var(--hour-height) - 1px) var(--hour-height)
+  );
+}
+.day-column.is-today {
+  background-color: color-mix(in srgb, var(--today) 5%, transparent);
+}
+/* Dragging down an empty part of a day picks a time; it must not select text. */
+.day-column {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+/* The time being dragged out, before the Add event form opens. */
+.drag-selection {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  min-height: 20px;
+  padding: 3px 8px;
+  border: 2px solid var(--today);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--today) 22%, var(--surface));
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Dragging an event: its name under the new time, so a move to another day is clear. */
+.drag-selection small {
+  display: block;
+  margin-top: 1px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+/* The top and bottom edges of an event, which drag its start and end. */
+.resize-handle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: min(8px, 25%);
+  cursor: ns-resize;
+}
+.resize-handle.is-top {
+  top: 0;
+}
+.resize-handle.is-bottom {
+  bottom: 0;
+}
+/* A finger needs a bigger edge to find. */
+@media (pointer: coarse) {
+  .resize-handle {
+    height: min(16px, 30%);
+  }
+}
+/* With a mouse, a small grip shows where the bottom edge can be grabbed. */
+@media (hover: hover) {
+  .grid-event.is-draggable:hover .resize-handle.is-bottom::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 18px;
+    height: 3px;
+    margin-left: -9px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.4;
+  }
+}
+/* The event being dragged stays faintly in place until it's let go. */
+.grid-event.is-being-changed {
+  opacity: 0.35;
+}
+.is-moving-event,
+.is-moving-event * {
+  cursor: grabbing !important;
+}
+.is-resizing-event,
+.is-resizing-event * {
+  cursor: ns-resize !important;
+}
+
+.grid-event {
+  position: absolute;
+  /* Above the "now" line, so the line never covers a start time. */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 5px 7px 5px 9px;
+  border: 2px solid var(--surface);
+  border-left: 4px solid var(--cat);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--cat) 14%, var(--surface));
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.grid-event:hover {
+  background: color-mix(in srgb, var(--cat) 22%, var(--surface));
+}
+.event-time {
+  font-size: 1.05rem;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--cat) 70%, var(--ink));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.event-time small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.event-name,
+.event-meta {
+  max-width: 100%;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.event-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.event-meta {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+/* On the week grid a long name wraps onto as many lines as the block has room
+   for (--name-lines, set from its height in weekView.ts), then ends in "…". */
+.grid-event:not(.is-short) .event-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--name-lines, 1);
+  line-clamp: var(--name-lines, 1);
+  flex-shrink: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.grid-event.is-short {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  padding-top: 3px;
+}
+.grid-event.is-short .event-time small,
+.grid-event.is-short .event-meta {
+  display: none;
+}
+
+.now-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  margin-top: -1px;
+  background: var(--now);
+  pointer-events: none;
+}
+/* The time now, as a tag where the line starts. */
+.now-line .now-time {
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ---------- The event happening now (grid and list) ---------- */
+
+.grid-event.is-now,
+.agenda-item.is-now {
+  outline: 2.5px solid var(--now);
+  outline-offset: 1px;
+}
+/* The part that's already over is shaded a little darker. */
+.grid-event.is-now {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--cat) 30%, var(--surface)) var(--elapsed),
+    color-mix(in srgb, var(--cat) 14%, var(--surface)) var(--elapsed)
+  );
+}
+.grid-event.cat-exam.is-now {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--exam-fill) 75%, #000) var(--elapsed),
+    var(--exam-fill) var(--elapsed)
+  );
+}
+.now-pill,
+.now-time {
+  align-self: flex-start;
+  padding: 1px 8px;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--now);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* On the grid it sits on the block's top edge, above the blocks. */
+.day-column .now-pill {
+  position: absolute;
+  z-index: 2;
+  transform: translateY(-60%);
+  pointer-events: none;
+}
+.agenda-item.is-now {
+  position: relative;
+  overflow: hidden;
+}
+.agenda-item .now-pill {
+  margin-bottom: 4px;
+}
+/* "Now" in the phone list between events: the time and what's next, on an orange line. */
+.agenda-now {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--now);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.agenda-now .now-time {
+  align-self: center;
+}
+.agenda-now::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--now);
+}
+.agenda-item.is-over {
+  opacity: 0.55;
+}
+/* How far into the event "now" is, along the bottom of the list item. */
+.now-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: color-mix(in srgb, var(--now) 20%, transparent);
+}
+.now-progress::after {
+  content: "";
+  display: block;
+  width: var(--elapsed);
+  height: 100%;
+  background: var(--now);
+}
+
+/* ---------- Exams and skipped days (grid and list) ---------- */
+
+/* Exams are the most important events, so they get a solid fill. */
+.grid-event.cat-exam,
+.agenda-item.cat-exam {
+  background: var(--exam-fill);
+  border-left-color: var(--exam-fill);
+  color: #fff;
+}
+.grid-event.cat-exam:hover {
+  background: color-mix(in srgb, var(--exam-fill) 88%, #000);
+}
+.cat-exam .event-time,
+.cat-exam .agenda-time strong {
+  color: #fff;
+}
+.exam-label {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--exam-fill);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  line-height: 1.55;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+.cat-exam .event-time small,
+.cat-exam .event-meta,
+.cat-exam .agenda-time small,
+.cat-exam .agenda-meta {
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* A skipped day stays visible (so it can be brought back) but clearly off. */
+.grid-event.is-skipped,
+.agenda-item.is-skipped {
+  background: var(--surface);
+  border: 1.5px dashed var(--line-strong);
+  border-left: 4px dashed var(--cat);
+  color: var(--ink-faint);
+  opacity: 0.75;
+}
+.is-skipped .event-time,
+.is-skipped .agenda-time strong {
+  color: var(--ink-faint);
+}
+.is-skipped .event-time small,
+.is-skipped .event-meta,
+.is-skipped .agenda-time small,
+.is-skipped .agenda-meta {
+  color: var(--ink-faint);
+}
+.is-skipped .event-name,
+.is-skipped .agenda-name,
+.is-skipped .event-time,
+.is-skipped .agenda-time strong {
+  text-decoration: line-through;
+}
+
+/* Checked-off homework fades and gets a check mark. */
+.grid-event.is-done,
+.agenda-item.is-done {
+  opacity: 0.55;
+}
+.is-done .event-name::before,
+.is-done .agenda-name::before {
+  content: "✓ ";
+  color: var(--cat);
+  font-weight: 700;
+}
+.is-done .event-name,
+.is-done .agenda-name {
+  text-decoration: line-through;
+}
+
+/* ---------- Swiping an event left (phone and iPad) ---------- */
+
+/* Up and down still scroll the page; sideways belongs to the swipe. */
+.is-swipeable {
+  touch-action: pan-y pinch-zoom;
+}
+.is-swipe-settling {
+  transition:
+    transform 0.16s ease-out,
+    left 0.16s ease-out,
+    width 0.16s ease-out;
+}
+/* The button a swipe uncovers, in the gap the event leaves as it slides. */
+.swipe-reveal {
+  position: absolute;
+  display: flex;
+  overflow: hidden;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.swipe-action {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 6px;
+  border: 0;
+  --tone: var(--ink-faint);
+  background: var(--tone);
+  color: var(--surface);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+.swipe-action.is-warn {
+  --tone: var(--cat-work);
+}
+.swipe-action.is-good {
+  --tone: var(--cat-homework);
+}
+.day-column .swipe-reveal {
+  z-index: 1;
+  border-radius: 0 8px 8px 0;
+}
+.day-column .swipe-action {
+  padding: 0 4px;
+  font-size: 0.78rem;
+}
+.agenda-row {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-swipe-settling {
+    transition: none;
+  }
+}
+
+/* ---------- Day list (phone) ---------- */
+
+.agenda {
+  display: none;
+}
+
+.agenda-day {
+  margin-bottom: 22px;
+  scroll-margin-top: 12px;
+}
+.agenda-day.is-past {
+  opacity: 0.5;
+}
+.agenda-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+.agenda-date {
+  font-weight: 500;
+  color: var(--ink-faint);
+  font-size: 0.92rem;
+}
+.today-pill {
+  align-self: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--today);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.agenda-free {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.92rem;
+}
+.agenda-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.agenda-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cat);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.agenda-time {
+  display: flex;
+  flex-direction: column;
+  /* Fixed width so names line up whatever the start time is. */
+  flex: 0 0 68px;
+  font-variant-numeric: tabular-nums;
+}
+.agenda-time strong {
+  font-size: 1.45rem;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--cat) 70%, var(--ink));
+}
+.agenda-time small {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+.agenda-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.agenda-name {
+  font-weight: 600;
+}
+.agenda-meta {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Today (phones only; the iPad and computers keep the week) ---------- */
+
+.view-switch,
+.today-view {
+  display: none;
+}
+@media (max-width: 760px) {
+  /* Its own row under the title, above the week bar. */
+  .view-switch {
+    display: flex;
+    order: 2;
+    flex-basis: 100%;
+  }
+  .shows-today .today-view {
+    display: block;
+  }
+  .shows-today .week-view,
+  .shows-today .week-nav {
+    display: none;
+  }
+  /* Week does its job here: it always opens on this week. */
+  .week-nav [data-action="this-week"] {
+    display: none;
+  }
+}
+.view-switch {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+.view-switch-button {
+  flex: 1;
+  min-height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.view-switch-button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.today-view {
+  padding-bottom: 8px;
+}
+.today-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.today-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+.today-date {
+  color: var(--ink-faint);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.today-heading .day-weather {
+  font-size: 0.95rem;
+}
+.today-heading .weather-icon {
+  width: 26px;
+  height: 26px;
+}
+.today-label {
+  margin: 20px 2px 8px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.today-now {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+}
+.today-now .now-pill {
+  align-self: center;
+}
+/* The next place to be: big start time, then when and how to leave. */
+.today-next {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* Later today gets the orange ring "now" uses; tomorrow's card stays plain. */
+.today-next.is-today {
+  border: 2px solid var(--now);
+}
+.today-next-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.today-start {
+  font-size: 2.6rem;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--cat) 70%, var(--ink));
+}
+.today-countdown {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--now) 14%, var(--surface));
+  color: color-mix(in srgb, var(--now) 75%, var(--ink));
+  font-size: 0.85rem;
+  font-weight: 650;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.today-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+.today-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cat);
+}
+/* On a white card, the exam label is the solid one. */
+.today-view .exam-label {
+  margin-right: 0;
+  background: var(--exam-fill);
+  color: #fff;
+}
+.today-place {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.today-travel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.today-leave {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--now);
+  font-size: 1.15rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.today-leave.is-urgent {
+  color: var(--danger);
+}
+.today-leave svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.today-how {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.today-advice {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.today-advice.is-wet {
+  color: var(--ink);
+  font-weight: 650;
+}
+.today-next .google-maps-credit {
+  margin-top: 4px;
+}
+.today-note {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.today-hint {
+  margin: 8px 2px 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.today-later,
+.today-due {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.today-later li + li {
+  border-top: 1px solid var(--line);
+}
+.today-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.today-row-time {
+  flex: 0 0 58px;
+  font-size: 1.3rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--cat) 70%, var(--ink));
+}
+.today-row-text {
+  display: grid;
+  min-width: 0;
+}
+.today-row-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.today-row-leave {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+.today-due {
+  padding: 4px;
+}
+.today-empty {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.today-past-due {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--danger);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.today-past-due-link {
+  color: var(--cat-class);
+  font-weight: 600;
+}
+.today-view .weather-credit {
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  #app {
+    padding: max(16px, env(safe-area-inset-top)) 16px 40px;
+  }
+  .week-grid {
+    display: none;
+  }
+  .agenda {
+    display: block;
+  }
+  .app-header {
+    gap: 14px;
+  }
+  .brand {
+    flex: 1;
+  }
+  .week-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .week-picker {
+    margin-left: auto;
+    padding: 0 10px;
+  }
+  /* "Oct 26 – Nov 1, 2026" is too wide for a 375-pixel phone next to the arrows. */
+  .week-year {
+    display: none;
+  }
+  .header-actions .button {
+    min-height: 38px;
+    padding: 0 14px;
+  }
+  .empty-state {
+    margin-top: 4vh;
+    padding: 28px 20px;
+  }
+}
+
+/* ---------- Sidebar: month calendar and Show ---------- */
+
+.sidebar-content {
+  display: grid;
+  gap: 28px;
+}
+
+.semester-picker {
+  display: grid;
+  gap: 8px;
+}
+.semester-picker .sidebar-heading {
+  padding: 0 8px;
+}
+.semester-select-frame {
+  position: relative;
+  display: block;
+}
+.semester-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 36px 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.semester-select:hover {
+  background: var(--surface-muted);
+}
+/* The arrow sits over the select; clicks pass through it to open the list. */
+.semester-select-frame svg {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.month-header {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+.month-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  margin-right: auto;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.month-title:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.month-title svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.15s;
+}
+.month-title[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+/* The days and the months share one spot, so switching never changes the height. */
+.month-body {
+  display: grid;
+}
+.month-body > * {
+  grid-area: 1 / 1;
+}
+.month-body > .is-inactive {
+  visibility: hidden;
+}
+.month-months {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 4px;
+}
+.month-choice {
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+.month-choice:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.month-choice.is-this-month {
+  color: var(--today);
+  font-weight: 700;
+}
+.month-choice.is-selected {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.month-step {
+  width: 32px;
+  height: 32px;
+  border-color: transparent;
+  background: transparent;
+}
+.month-step svg {
+  width: 16px;
+  height: 16px;
+}
+.month-weekdays,
+.month-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.month-weekdays span {
+  padding: 4px 0;
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+.month-week {
+  border-radius: 999px;
+}
+/* The week on screen. */
+.month-week.is-shown {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.month-day {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.month-day:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.month-day.is-other-month {
+  color: var(--ink-faint);
+}
+.month-day.is-today {
+  background: var(--today);
+  color: #fff;
+  font-weight: 700;
+}
+
+.show-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+.sidebar-heading {
+  color: var(--ink-soft);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.show-all {
+  font-size: 0.85rem;
+}
+/* Hide in the homework column's heading, at the far right; the count stays by the title. */
+.homework-hide {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+.homework-hide svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.show-list {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.show-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.show-option:hover {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+/* A checkbox drawn in its kind's color. The real one stays for keyboards and screen readers. */
+.color-check input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.check-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--cat);
+  border-radius: 6px;
+  transition: background-color 0.15s;
+}
+.check-box svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.color-check input:checked + .check-box {
+  background: var(--cat);
+}
+.color-check input:checked + .check-box svg {
+  opacity: 1;
+}
+.color-check input:focus-visible + .check-box {
+  outline: 2px solid var(--cat-class);
+  outline-offset: 2px;
+}
+.color-check input:not(:checked) ~ .show-name {
+  color: var(--ink-faint);
+}
+/* This week's hours (or homework due) at the right end of a Show row. */
+.show-hours {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Homework list ---------- */
+
+.panel-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px;
+}
+.homework-left {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.homework-days {
+  display: grid;
+  gap: 18px;
+  margin-top: 12px;
+}
+.homework-day-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 4px;
+  padding: 0 8px;
+  font-size: 0.92rem;
+}
+.homework-day-date {
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+.homework-items {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.homework-item {
+  display: flex;
+  align-items: flex-start;
+  border-radius: 10px;
+}
+.homework-item:hover {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.homework-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.homework-open {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  padding: 7px 8px 7px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.homework-title {
+  font-size: 0.93rem;
+  font-weight: 550;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.homework-meta {
+  margin-top: 1px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+/* The subject, smaller and lighter than the title. */
+.homework-course {
+  color: var(--ink-faint);
+  font-size: 0.76rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.homework-item.is-late .homework-meta,
+.is-past-due .homework-item:not(.is-done) .homework-meta {
+  color: var(--danger);
+  font-weight: 600;
+}
+.homework-item.is-late .homework-title,
+.is-past-due .homework-item:not(.is-done) .homework-title {
+  color: var(--danger);
+}
+/* Overdue homework sits on a red-tinted card above today. */
+.homework-day.is-past-due {
+  padding: 8px 0 4px;
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+}
+.is-past-due .homework-day-heading {
+  color: var(--danger);
+}
+.is-past-due .homework-item:hover {
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+}
+.homework-item.is-done .homework-open {
+  opacity: 0.55;
+}
+.homework-item.is-done .homework-title {
+  text-decoration: line-through;
+}
+.panel-note {
+  margin: 0 0 12px;
+  padding: 0 8px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.homework-list .button {
+  margin-left: 8px;
+}
+.homework-list .homework-add {
+  display: block;
+  width: calc(100% - 16px);
+  margin: 10px 8px 0;
+}
+
+/* Phones and narrow windows: the sidebars slide in from their side. */
+.drawer {
+  inset: 0 auto 0 0;
+  width: min(320px, 86vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 8px 0 40px rgb(0 0 0 / 0.18);
+}
+.drawer-right {
+  inset: 0 0 0 auto;
+  border-right: 0;
+  border-left: 1px solid var(--line);
+  box-shadow: -8px 0 40px rgb(0 0 0 / 0.18);
+}
+.drawer[open] {
+  animation: drawer-in-left 0.22s ease-out;
+}
+.drawer-right[open] {
+  animation-name: drawer-in-right;
+}
+.drawer::backdrop {
+  background: rgb(20 22 27 / 0.35);
+}
+@keyframes drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open] {
+    animation: none;
+  }
+}
+.drawer-body {
+  display: grid;
+  gap: 18px;
+  padding: max(16px, env(safe-area-inset-top)) 16px
+    max(24px, env(safe-area-inset-bottom));
+}
+
+/* The calendar that opens from the dates in the header. */
+.date-popover {
+  position: fixed;
+  inset: auto;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.2);
+}
+.date-popover::backdrop {
+  background: transparent;
+}
+.date-popover-body {
+  padding: 12px;
+}
+
+/* ---------- Add / edit dialog ---------- */
+
+.event-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.25);
+}
+.event-dialog::backdrop {
+  background: rgb(20 22 27 / 0.4);
+  backdrop-filter: blur(2px);
+}
+.event-form {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+}
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dialog-title {
+  font-size: 1.2rem;
+  outline: none;
+}
+.dialog-close {
+  border-color: transparent;
+  background: transparent;
+  margin-right: -8px;
+}
+.dialog-note {
+  margin: -6px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.dialog-note p {
+  margin: 0 0 6px;
+}
+.dialog-note .steps {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+.dialog-note strong {
+  color: var(--ink);
+}
+.form-fields {
+  display: grid;
+  gap: 14px;
+}
+/* A task only has a name and a due time, so the rest of the event form hides. */
+.is-task-form .not-for-tasks {
+  display: none;
+}
+
+.details {
+  display: grid;
+  gap: 10px;
+}
+.details-section {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+.details-label {
+  margin: 0 0 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.details-place {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+.details-address {
+  justify-self: start;
+  color: var(--cat-class);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.details-address:hover {
+  text-decoration: underline;
+}
+.deleted-days {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.deleted-day {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.deleted-day + .deleted-day {
+  border-top: 1px solid var(--line);
+}
+.details-muted {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+/* Walk or bus, from the forecast; it stands out when rain or snow is likely. */
+.weather-advice {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.weather-advice.is-wet {
+  color: var(--ink);
+  font-weight: 650;
+}
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cat-class);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.link-button:hover {
+  text-decoration: underline;
+}
+.travel-estimate {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+.travel-estimate strong {
+  font-weight: 700;
+}
+.travel-estimate.is-tight {
+  color: var(--danger);
+}
+.estimate-note {
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+}
+.bus-estimate {
+  display: grid;
+  gap: 2px;
+}
+.bus-route {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+/* MTD's live time for the bus: a green dot, amber when it's running late. */
+.bus-live {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.bus-live-dot {
+  flex: 0 0 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cat-homework);
+}
+.bus-live.is-late .bus-live-dot {
+  background: var(--cat-work);
+}
+/* A bus from Google sits in its own box with Google's credit, as its terms ask. */
+.google-content {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.google-maps-credit {
+  margin: 2px 0 0;
+  font-family: Roboto, var(--font);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.route-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 2px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.route-badge::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--route-color);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.details-footnote {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+.details-footnote .credit-link {
+  color: inherit;
+}
+.travel-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.travel-buttons .button {
+  flex: 1;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.field-label {
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.optional {
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+/* Text, date, and time boxes; the hidden radio buttons behind the type chips are left alone. */
+.field input:not([type="radio"]) {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.category-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.category-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.category-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.category-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cat);
+}
+.category-option:has(input:checked) {
+  border-color: var(--cat);
+  background: color-mix(in srgb, var(--cat) 14%, var(--surface));
+  font-weight: 600;
+}
+.category-option:has(input:focus-visible) {
+  outline: 2px solid var(--cat);
+  outline-offset: 2px;
+}
+
+/* Which clock a new event's times are on, away from home. */
+.zone-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.zone-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.zone-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.zone-option:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 600;
+}
+.zone-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.zone-fixed {
+  font-size: 0.95rem;
+}
+
+.check-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.check-field input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+
+.form-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.actions-start,
+.actions-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Delete and skip stay on the left, saving on the right; on a phone they wrap into two rows. */
+.actions-start {
+  margin-right: auto;
+}
+.actions-end {
+  margin-left: auto;
+}
+@media (max-width: 560px) {
+  /* Save buttons that wrap fill the width, so they line up and are easy to hit. */
+  .event-form .actions-end {
+    flex: 1 1 100%;
+  }
+  .event-form .actions-end .button {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------- Settings panel and account ---------- */
+
+.settings-rows {
+  display: grid;
+  gap: 10px;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+.settings-text {
+  flex: 1;
+  min-width: 0;
+}
+.settings-text h3 {
+  font-size: 0.95rem;
+}
+.settings-text p {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.form-info {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--cat-meeting) 12%, var(--surface));
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.account-switch {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  /* Without this it could only be as wide as the half of the screen right of center. */
+  width: max-content;
+  max-width: min(480px, calc(100vw - 32px));
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+  pointer-events: none;
+  z-index: 10;
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* With a button (Undo) the message has to take taps; plain ones let them through. */
+.toast.has-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 8px;
+}
+.toast.is-visible.has-action {
+  pointer-events: auto;
+}
+.toast-action {
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  /* Above the floating Ask AI button, so a tap on Undo can't land on it. */
+  .toast.has-action {
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 62px);
+  }
+}
+.toast.is-error {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ---------- Ask AI ---------- */
+
+.assistant-button {
+  gap: 6px;
+}
+.assistant-button svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--cat-personal);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/*
+ * On phones the header has no room for a third labelled button and scrolls
+ * away, so Ask AI floats at the bottom right, within thumb reach.
+ */
+@media (max-width: 760px) {
+  .header-actions .assistant-button {
+    position: fixed;
+    right: 16px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 5;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  }
+  /* Room under the last day so the button never covers it. */
+  #app {
+    padding-bottom: 96px;
+  }
+}
+
+.assistant-dialog {
+  width: min(520px, calc(100vw - 32px));
+  height: min(640px, calc(100dvh - 32px));
+}
+.assistant-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px 22px 16px;
+  gap: 12px;
+}
+.assistant-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  margin: 0 -6px;
+  padding: 2px 6px;
+}
+
+.assistant-intro {
+  display: grid;
+  gap: 12px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.assistant-intro p {
+  margin: 0;
+}
+/* Signed out: a short note with a Sign in button, not the full chat. */
+.assistant-dialog.is-signed-out {
+  /* What the browser gives a dialog by default; "auto" would stretch it to the screen. */
+  height: fit-content;
+}
+.assistant-sign-in p:first-child {
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.assistant-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.assistant-example {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.assistant-example:hover {
+  background: var(--surface-muted);
+}
+p.assistant-privacy {
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+}
+
+.assistant-message {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.assistant-message.from-user {
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  white-space: pre-wrap;
+}
+.assistant-message.from-ai {
+  align-self: flex-start;
+  display: grid;
+  gap: 8px;
+  width: 88%;
+  border-bottom-left-radius: 6px;
+  background: var(--surface-muted);
+}
+.assistant-message.from-ai > .button {
+  justify-self: start;
+}
+.assistant-reply {
+  margin: 0;
+}
+.assistant-problem {
+  margin: 0;
+  color: var(--danger);
+}
+
+/* A suggested change, colored like the event it makes or changes. */
+.change-card {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--cat);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.change-kind {
+  color: var(--cat);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.change-card.cat-exam .change-kind {
+  color: var(--exam-fill);
+}
+.change-title {
+  font-size: 1rem;
+}
+.change-card.is-removal .change-title {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.change-when {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.change-detail {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.assistant-confirm {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.assistant-settled {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.is-thinking {
+  width: auto;
+  padding: 14px 18px;
+}
+.thinking-dots,
+.thinking-dots::before,
+.thinking-dots::after {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  animation: thinking 1s infinite ease-in-out;
+}
+.thinking-dots {
+  position: relative;
+  margin: 0 12px;
+  animation-delay: 0.15s;
+}
+.thinking-dots::before,
+.thinking-dots::after {
+  content: "";
+  position: absolute;
+  top: 0;
+}
+.thinking-dots::before {
+  left: -12px;
+  animation-delay: 0s;
+}
+.thinking-dots::after {
+  left: 12px;
+  animation-delay: 0.3s;
+}
+@keyframes thinking {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.assistant-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.assistant-form:focus-within {
+  border-color: var(--cat-class);
+}
+.assistant-input {
+  flex: 1;
+  min-height: 36px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  /* 16px keeps iPhone Safari from zooming in when the box is tapped. */
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.3;
+  resize: none;
+  outline: none;
+}
+.assistant-send {
+  flex: none;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.assistant-send:hover {
+  background: var(--accent);
+  opacity: 0.9;
+}
+.assistant-send:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.assistant-form:has(.assistant-input:disabled) {
+  background: var(--surface-muted);
+}
+.assistant-input:disabled {
+  cursor: not-allowed;
+}
+/* "9 of 10 left today" under the box. */
+.assistant-usage {
+  margin: -4px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  text-align: center;
+}
+.assistant-usage.is-empty {
+  color: var(--danger);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking-dots,
+  .thinking-dots::before,
+  .thinking-dots::after {
+    animation: none;
+  }
+}
+
+/* ---------- Event form: Reminder list ---------- */
+
+.field-select-frame {
+  position: relative;
+  display: block;
+}
+.field-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 40px 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+/* The arrow sits over the list; taps pass through it to open the list. */
+.field-select-frame svg {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.field-hint {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* ---------- Weather sky behind each day ---------- */
+
+/*
+ * A faint animated sky (weatherSky.ts) behind each day the forecast covers,
+ * under the events. Everything moves with transform and opacity only, which
+ * phones animate smoothly.
+ */
+.weather-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.weather-sky > i {
+  position: absolute;
+  display: block;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+/*
+ * Drops and flakes are as tall as the day with their mark at the top, so
+ * moving them down by their own height carries the mark across the whole day.
+ */
+.sky-drop,
+.sky-flake {
+  top: 0;
+  width: 6px;
+  height: 100%;
+}
+.sky-drop {
+  animation-name: sky-fall;
+}
+.sky-drop::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 1.5px;
+  height: 15px;
+  border-radius: 1px;
+  background: var(--wx-rain);
+  opacity: 0.4;
+}
+.sky-flake {
+  animation-name: sky-snow;
+}
+.sky-flake::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--wx-snow);
+  opacity: 0.7;
+}
+/* A soft glow centered at the top of the day, fading out at its edge. */
+.sky-sun {
+  top: -70px;
+  left: calc(50% - 80px);
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--wx-sun) 45%, transparent) 0 22%,
+    color-mix(in srgb, var(--wx-sun) 16%, transparent) 45%,
+    transparent 70%
+  );
+  animation-name: sky-glow;
+  animation-direction: alternate;
+}
+/* Clouds span the day's width, with the cloud at their left, so they cross it. */
+.sky-cloud {
+  left: 0;
+  width: 100%;
+  height: 20px;
+  animation-name: sky-drift;
+}
+.sky-cloud::before,
+.sky-cloud::after {
+  content: "";
+  position: absolute;
+  background: color-mix(in srgb, var(--ink-faint) 20%, transparent);
+}
+.sky-cloud::before {
+  bottom: 0;
+  left: 0;
+  width: 52px;
+  height: 13px;
+  border-radius: 8px;
+}
+.sky-cloud::after {
+  bottom: 6px;
+  left: 14px;
+  width: 22px;
+  height: 14px;
+  border-radius: 50%;
+}
+.sky-fog {
+  left: -30%;
+  width: 160%;
+  height: 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink-faint) 16%, transparent);
+  animation-name: sky-haze;
+  animation-direction: alternate;
+}
+/* The sun's glow and the fog ease back and forth instead of moving steadily. */
+.weather-sky > .sky-sun,
+.weather-sky > .sky-fog {
+  animation-timing-function: ease-in-out;
+}
+.sky-flash {
+  inset: 0;
+  background: color-mix(in srgb, var(--wx-sun) 18%, transparent);
+  opacity: 0;
+  animation-name: sky-flash;
+}
+@keyframes sky-fall {
+  from {
+    transform: translateY(-16px);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes sky-snow {
+  0% {
+    transform: translate(0, -6px);
+  }
+  50% {
+    transform: translate(7px, 50%);
+  }
+  100% {
+    transform: translate(-3px, 100%);
+  }
+}
+@keyframes sky-glow {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+@keyframes sky-drift {
+  from {
+    transform: translateX(-56px);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes sky-haze {
+  to {
+    transform: translateX(15%);
+  }
+}
+@keyframes sky-flash {
+  0%,
+  90%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+  91%,
+  93% {
+    opacity: 1;
+  }
+}
+/* With Reduce Motion on, the sky holds still: rain, snow, and lightning go, the rest stays as a tint. */
+@media (prefers-reduced-motion: reduce) {
+  .weather-sky > i {
+    animation: none;
+  }
+  .sky-drop,
+  .sky-flake,
+  .sky-flash {
+    display: none;
+  }
+}
+
+/* On phones, a day with weather becomes a soft panel the sky shows through. */
+.agenda-day.has-sky {
+  position: relative;
+  margin-inline: -10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ink-faint) 5%, transparent);
+  overflow: hidden;
+}
+/* Above the sky; the event cards keep their solid background. */
+.agenda-day.has-sky > :not(.weather-sky) {
+  position: relative;
+}
+
+/* ---------- Finals study plan ---------- */
+
+/* Today's "Exams coming up": how long until each exam, in the exam's red. */
+.today-exam-when {
+  flex: 0 0 76px;
+  font-size: 1rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--cat-exam) 80%, var(--ink));
+}
+.study-plan-button {
+  justify-self: start;
+  margin-top: 8px;
+}
+.study-sessions {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The day over its time, with Remove on the right, so a phone never wraps the times. */
+.study-session {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+.study-session + .study-session {
+  border-top: 1px solid var(--line);
+}
+.study-session-day {
+  font-weight: 600;
+}
+.study-session-time {
+  grid-column: 1;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.study-session .link-button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-height: 44px;
+}
+.study-sessions + .details-muted {
+  margin-top: 6px;
+}
