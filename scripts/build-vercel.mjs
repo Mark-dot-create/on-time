@@ -11,6 +11,7 @@ const FUNCTIONS = {
   assistant: {},
   "bus-trip": { "data/mtd-gtfs.zip": "server/data/mtd-gtfs.zip" },
   "canvas-feed": {},
+  "delete-account": {},
   // Leave reminders plan the bus on rainy and snowy days.
   "send-reminders": { "data/mtd-gtfs.zip": "server/data/mtd-gtfs.zip" },
 };

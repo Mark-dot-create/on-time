@@ -11,6 +11,8 @@ export interface AccountActions {
     name: string,
   ) => Promise<string | null>;
   sendPasswordReset: (email: string) => Promise<string | null>;
+  /** Opens the privacy note over this form, which stays as it was. */
+  showPrivacy: () => void;
 }
 
 export interface AccountDialog {
@@ -19,7 +21,7 @@ export interface AccountDialog {
 
 const FORM_MARKUP = `
   ${DIALOG_HEADER_MARKUP}
-  <p class="dialog-note">Use On Time on your computer and iPhone with one account. Your calendar is saved to it.</p>
+  <p class="dialog-note">Use On Time on your computer and iPhone with one account. Your calendar is saved to it. <button type="button" class="link-button" data-action="privacy">What's saved, and who can see it</button></p>
   <label class="field name-field">
     <span class="field-label">Name <span class="optional">(optional)</span></span>
     <input name="name" type="text" autocomplete="given-name" placeholder="Shown as “Name's Calendar”" maxlength="${MAX_NAME_LENGTH}" />
@@ -144,6 +146,10 @@ export function createAccountDialog(actions: AccountActions): AccountDialog {
   });
 
   switchButton.addEventListener("click", () => setMode(!creating));
+  find('[data-action="privacy"]').addEventListener(
+    "click",
+    actions.showPrivacy,
+  );
   find(".dialog-close").addEventListener("click", () => dialog.close());
 
   return {

@@ -1,5 +1,6 @@
 import type { User } from "@supabase/supabase-js";
-import { describeAuthError } from "./accountErrors";
+import { requestAccountDeletion } from "./accountDeletion";
+import { describeAuthError, describePasswordCheckError } from "./accountErrors";
 import { cleanName } from "./calendarTitle";
 import { supabase } from "./supabase";
 
@@ -130,4 +131,30 @@ export async function setAccountName(name: string): Promise<string | null> {
 
 export async function signOutOfAccount(): Promise<void> {
   await supabase.auth.signOut();
+}
+
+/**
+ * Checks the signed-in account's password again, before deleting the account,
+ * so someone holding an unlocked device can't. Resolves to a message to show,
+ * or null when it's right.
+ */
+export async function confirmPassword(
+  email: string,
+  password: string,
+): Promise<string | null> {
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  return error ? describePasswordCheckError(error) : null;
+}
+
+/** Deletes the signed-in account and everything saved in it, on every device. */
+export async function deleteSignedInAccount(): Promise<string | null> {
+  return requestAccountDeletion(await accessToken());
+}
+
+/**
+ * Forgets a deleted account's sign-in on this device. Only here: there's no
+ * account left on the server to sign out of.
+ */
+export async function forgetDeletedAccount(): Promise<void> {
+  await supabase.auth.signOut({ scope: "local" });
 }

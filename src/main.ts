@@ -28,6 +28,7 @@ import { tripStart } from "./directions";
 import { enableDragToAdd } from "./dragToAdd";
 import { enableDragToChange, isChangingEvent } from "./dragToChange";
 import { createEventDialog } from "./eventDialog";
+import { createPrivacyDialog } from "./privacyDialog";
 import { createSettingDialog } from "./settingDialog";
 import { accountsAvailable } from "./supabaseConfig";
 import { findBuildingOnMap, findOnMap } from "./geocode";
@@ -1141,12 +1142,15 @@ async function findSavedHomeOnMap() {
   }
 }
 
+const privacyDialog = createPrivacyDialog();
+
 const accountDialog = createAccountDialog({
   signIn: async (email, password) => (await accounts!).signIn(email, password),
   createAccount: async (email, password, name) =>
     (await accounts!).createAccount(email, password, name),
   sendPasswordReset: async (email) =>
     (await accounts!).sendPasswordReset(email),
+  showPrivacy: () => privacyDialog.open(),
 });
 
 /** Opens when Mark arrives from a password-reset email link. */
@@ -1422,23 +1426,92 @@ async function signOut() {
   }
   const { removeDeviceReminders, signOutOfAccount } = await accounts;
   await cloud?.flush();
-  // Someone signed out shouldn't get reminders about the account on this device.
-  if (reminderTime || leaveReminders) {
-    await removeDeviceReminders();
-    reminderTime = null;
-    saveReminderTime(null);
-    leaveReminders = false;
-    saveLeaveReminders(false);
-  }
+  await turnOffDeviceReminders(removeDeviceReminders);
   await signOutOfAccount();
+  clearCalendarOnDevice();
+  showToast("Signed out. Your calendar is safe in your account.");
+}
+
+/** Someone signed out, or whose account is gone, shouldn't get its reminders here. */
+async function turnOffDeviceReminders(
+  removeDeviceReminders: () => Promise<string | null>,
+) {
+  if (!reminderTime && !leaveReminders) {
+    return;
+  }
+  await removeDeviceReminders();
+  reminderTime = null;
+  saveReminderTime(null);
+  leaveReminders = false;
+  saveLeaveReminders(false);
+}
+
+/** Empties the calendar on this device once the account has left it. */
+function clearCalendarOnDevice() {
   applyData({
     events: [],
     home: { address: "" },
     canvas: { feedUrl: "" },
     places: NO_PLACES,
   });
-  showToast("Signed out. Your calendar is safe in your account.");
 }
+
+/**
+ * Deletes the signed-in account and everything saved in it, once the password
+ * is right. Then this device starts empty, like after signing out (Mark's
+ * choice), and the copy saved when it first signed in goes too. Resolves to a
+ * message for the form, or null when the account is deleted.
+ */
+async function deleteAccount(password: string): Promise<string | null> {
+  if (!accounts || !account) {
+    return "You're signed out already.";
+  }
+  const { email } = account;
+  const {
+    confirmPassword,
+    deleteSignedInAccount,
+    forgetDeletedAccount,
+    removeDeviceReminders,
+  } = await accounts;
+  const wrongPassword = await confirmPassword(email, password);
+  if (wrongPassword) {
+    return wrongPassword;
+  }
+  // A change still waiting to be saved would otherwise land after the delete.
+  await cloud?.flush();
+  const failure = await deleteSignedInAccount();
+  if (failure) {
+    return failure;
+  }
+  await turnOffDeviceReminders(removeDeviceReminders);
+  await forgetDeletedAccount();
+  clearCalendarOnDevice();
+  try {
+    window.localStorage.removeItem(BACKUP_KEY);
+  } catch {
+    // Storage is blocked, so there was no copy saved either.
+  }
+  showToast("Your account is deleted, with everything saved in it.");
+  return null;
+}
+
+const deleteAccountDialog = createSettingDialog({
+  title: "Delete your account?",
+  noteMarkup:
+    "<p>This deletes your account and everything saved in it, on every device: your calendar, apartment, Canvas link, and reminders. <strong>It can't be undone.</strong></p><p>This device will start empty.</p>",
+  label: "Password",
+  placeholder: "Your On Time password",
+  inputType: "password",
+  autocomplete: "current-password",
+  maxLength: 200,
+  busyLabel: "Deleting…",
+  saveLabel: () => "Delete account",
+  saveStyle: "destructive",
+  getValue: () => "",
+  validate: (password) =>
+    password ? null : "Enter your password to delete your account.",
+  onSave: deleteAccount,
+});
 
 const settingsPanel = createSettingsPanel({
   accountsAvailable,
@@ -1454,6 +1527,8 @@ const settingsPanel = createSettingsPanel({
   onEditCanvas: () => canvasDialog.open(),
   onEditReminder: () => reminderDialog.open(),
   onSetLeaveReminders: (on) => void setLeaveReminders(on),
+  onShowPrivacy: () => privacyDialog.open(),
+  onDeleteAccount: () => deleteAccountDialog.open(),
 });
 
 /**

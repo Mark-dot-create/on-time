@@ -70,6 +70,14 @@ export default defineConfig({
           ),
         );
         server.middlewares.use(
+          "/api/delete-account",
+          serverRoute(
+            server,
+            "/server/accountApi.ts",
+            "handleDeleteAccountRequest",
+          ),
+        );
+        server.middlewares.use(
           "/api/send-reminders",
           serverRoute(
             server,

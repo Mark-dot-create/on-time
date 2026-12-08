@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { describeAuthError, validateCredentials } from "./accountErrors";
+import {
+  describeAuthError,
+  describePasswordCheckError,
+  validateCredentials,
+} from "./accountErrors";
 
 describe("validateCredentials", () => {
   it("accepts a normal email and password", () => {
@@ -50,5 +54,19 @@ describe("describeAuthError", () => {
     expect(describeAuthError(new Error("boom"))).toBe(
       "Something went wrong. Try again.",
     );
+  });
+});
+
+describe("describePasswordCheckError", () => {
+  it("says the password is wrong, since the email is the signed-in one", () => {
+    expect(describePasswordCheckError({ code: "invalid_credentials" })).toBe(
+      "That password isn't right.",
+    );
+  });
+
+  it("explains other problems the same way as signing in", () => {
+    expect(
+      describePasswordCheckError({ code: "over_request_rate_limit" }),
+    ).toMatch(/Too many tries/);
   });
 });

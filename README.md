@@ -12,6 +12,8 @@ Your schedule is saved in the browser on each device. Here is what leaves it:
 - The weather comes from [Open-Meteo](https://open-meteo.com/) for your apartment's area, rounded to about 10 km, never the address itself.
 - For bus times, the app sends the two map points of a trip to its own small bus server. In Champaign-Urbana that server uses MTD's timetable; elsewhere it asks Google's Routes API (only when the server has a Google key; see below).
 
+People using the app read the same in its **Privacy** note (Account and settings → Privacy, `src/privacyDialog.ts`); keep the two in step.
+
 ## Getting your schedule file
 
 Export your course schedule as an .ics file from UIUC Registration, then use **Import schedule** in the app.
@@ -85,10 +87,11 @@ Accounts (email + password) and the synced calendar use [Supabase](https://supab
 - `supabase/migrations/` holds the database setup: the table, row-level security (each person can only read and change their own row), and live updates. Run it once in the Supabase dashboard's SQL Editor.
 - `src/supabaseConfig.ts` holds the project URL and publishable key. Both are public by design; never put the secret (`service_role`) key there. Until they're filled in, the app works without accounts.
 - `tests/calendarSecurity.test.ts` runs the same SQL in PGlite (Postgres inside the tests) and checks the security rules.
+- **Delete account** (Account and settings, after typing the password again) asks `/api/delete-account` (`server/accountApi.ts`) to delete the signed-in account with the server's `SUPABASE_SECRET_KEY`. Every table's rows are set to go with the account (`on delete cascade`), so the calendar, reminders, and Ask AI counts are deleted too.
 
 ## Deploy
 
-The app runs on [Vercel](https://vercel.com): the web app plus four small server functions (`/api/assistant`, `/api/bus-trip`, `/api/canvas-feed`, and `/api/send-reminders`, from `server/functions/`). It is deployed from this computer, not from GitHub:
+The app runs on [Vercel](https://vercel.com): the web app plus five small server functions (`/api/assistant`, `/api/bus-trip`, `/api/canvas-feed`, `/api/delete-account`, and `/api/send-reminders`, from `server/functions/`). It is deployed from this computer, not from GitHub:
 
 ```bash
 npx vercel login

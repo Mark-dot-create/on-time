@@ -18,6 +18,8 @@ export interface SettingDialogOptions {
   busyLabel: string;
   /** What the Save button says otherwise; "Save" unless given. */
   saveLabel?: () => string;
+  /** "destructive" makes the Save button red, for something that can't be undone. */
+  saveStyle?: "primary" | "destructive";
   /** What the Remove button says; "Remove" unless given. */
   removeLabel?: string;
   getValue: () => string;
@@ -62,7 +64,11 @@ export function createSettingDialog(
     options.removeLabel ?? "Remove",
   );
   removeButton.type = "button";
-  const saveButton = el("button", "button primary", "Save");
+  const saveButton = el(
+    "button",
+    `button ${options.saveStyle ?? "primary"}`,
+    "Save",
+  );
   saveButton.type = "submit";
   const actions = el("div", "dialog-actions");
   const start = el("div", "actions-start");
@@ -103,7 +109,9 @@ export function createSettingDialog(
 
   form.addEventListener("submit", (submitEvent) => {
     submitEvent.preventDefault();
-    const value = input.value.trim();
+    // A password's spaces are part of it, as on the sign-in form.
+    const value =
+      options.inputType === "password" ? input.value : input.value.trim();
     const problem = options.validate(value);
     if (problem) {
       showError(problem);

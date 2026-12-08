@@ -63,4 +63,9 @@ Events with a **Reminder** set also send one ("ECON 202 Midterm starts in 15 min
 
 ## Your data
 
-Without an account, your calendar is saved only in that browser. Sign in (or **Create account**) from the person button to keep it in sync across your phone and laptop. The [README](README.md) lists exactly what leaves your device, and how to run On Time yourself.
+Without an account, your calendar is saved only in that browser. Sign in (or **Create account**) from the person button to keep it in sync across your phone and laptop.
+
+- **Privacy** (in Account and settings, or the link on the sign-in form) says what On Time saves, where, and who can see it.
+- **Delete account** (at the bottom of Account and settings, signed in) deletes your account and everything saved in it, on every device, after you type your password. It can't be undone.
+
+The [README](README.md) lists the same for people changing the code, and how to run On Time yourself.

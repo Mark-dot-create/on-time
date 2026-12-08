@@ -28,6 +28,8 @@ export interface SettingsPanelOptions {
   onEditCanvas: () => void;
   onEditReminder: () => void;
   onSetLeaveReminders: (on: boolean) => void;
+  onShowPrivacy: () => void;
+  onDeleteAccount: () => void;
 }
 
 /** One place for the account, the apartment, and the Canvas link. */
@@ -48,20 +50,26 @@ export function createSettingsPanel(
 
   /**
    * A row closes the panel before its action opens the next dialog. A row with
-   * no action only explains something, with no button.
+   * no action only explains something, with no button. A `danger` button's
+   * words are red, for something that can't be undone.
    */
   const row = (
     heading: string,
     detail: string,
     buttonLabel?: string,
     action?: () => void,
+    danger = false,
   ) => {
     const item = el("section", "settings-row");
     const text = el("div", "settings-text");
     text.append(el("h3", undefined, heading), el("p", undefined, detail));
     item.append(text);
     if (buttonLabel && action) {
-      const button = el("button", "button secondary small", buttonLabel);
+      const button = el(
+        "button",
+        `button secondary small${danger ? " is-danger" : ""}`,
+        buttonLabel,
+      );
       button.type = "button";
       button.addEventListener("click", () => {
         dialog.close();
@@ -200,6 +208,26 @@ export function createSettingsPanel(
     );
     if (options.accountsAvailable) {
       items.push(reminderRow(), leaveReminderRow());
+    }
+    items.push(
+      row(
+        "Privacy",
+        "What On Time saves, where, and who can see it.",
+        "Read",
+        options.onShowPrivacy,
+      ),
+    );
+    if (options.accountsAvailable && account) {
+      // Last, away from everyday settings, since it can't be undone.
+      items.push(
+        row(
+          "Delete account",
+          "Deletes your account and everything saved in it, on every device.",
+          "Delete…",
+          options.onDeleteAccount,
+          true,
+        ),
+      );
     }
     rows.replaceChildren(...items);
   };

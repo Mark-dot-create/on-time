@@ -260,10 +260,22 @@ a.button {
 .button.secondary:hover {
   background: var(--surface-muted);
 }
+.button.secondary.is-danger {
+  color: var(--danger);
+}
 .button.danger {
   background: transparent;
   color: var(--danger);
   padding: 0 8px;
+}
+/* The one button that does something that can't be undone. */
+.button.destructive {
+  background: var(--danger);
+  /* White on the light themes' dark red, dark on the dark themes' light red. */
+  color: var(--surface);
+}
+.button.destructive:hover {
+  opacity: 0.9;
 }
 .button.small {
   min-height: 36px;
@@ -2247,6 +2259,18 @@ body.is-empty .homework-column {
 }
 .dialog-note strong {
   color: var(--ink);
+}
+.privacy-note h3 {
+  margin: 14px 0 4px;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.privacy-note ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.privacy-note li {
+  margin-bottom: 6px;
 }
 .form-fields {
   display: grid;

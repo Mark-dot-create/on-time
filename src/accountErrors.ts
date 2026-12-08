@@ -54,3 +54,17 @@ export function describeAuthError(error: unknown): string {
     AUTH_ERROR_MESSAGES[String(code)] ?? "Something went wrong. Try again."
   );
 }
+
+/**
+ * Like describeAuthError, for typing the signed-in account's password again
+ * before deleting it: only the password can be wrong there.
+ */
+export function describePasswordCheckError(error: unknown): string {
+  const code =
+    typeof error === "object" && error !== null
+      ? (error as { code?: unknown }).code
+      : undefined;
+  return code === "invalid_credentials"
+    ? "That password isn't right."
+    : describeAuthError(error);
+}
